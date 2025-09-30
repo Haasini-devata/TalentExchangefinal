@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Related_Session__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <inlineHelpText>Connects the feedback back to the session.</inlineHelpText>
+    <label>Related Session</label>
+    <referenceTo>Session__c</referenceTo>
+    <relationshipLabel>Feedbacks</relationshipLabel>
+    <relationshipName>Feedbacks</relationshipName>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

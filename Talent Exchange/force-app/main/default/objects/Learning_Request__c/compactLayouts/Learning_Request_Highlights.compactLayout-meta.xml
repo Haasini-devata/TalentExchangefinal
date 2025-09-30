@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CompactLayout xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Learning_Request_Highlights</fullName>
+    <fields>Requested_Skill__c</fields>
+    <fields>Approval_Status__c</fields>
+    <fields>Due_Date__c</fields>
+    <label>Learning Request Highlights</label>
+</CompactLayout>

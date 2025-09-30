@@ -1,0 +1,84 @@
+<template>
+    <div class="dashboard">
+        <div class="header">
+            <h2>Mentor Performance Dashboard</h2>
+            <p>Showing performance metrics for all mentors</p>
+        </div>
+        
+        <div class="content">
+            <!-- Loading State -->
+            <template if:true={mentorData.loading}>
+                <div class="loading">
+                    <div class="spinner"></div>
+                    <p>Loading mentor performance data...</p>
+                </div>
+            </template>
+
+            <!-- Error State -->
+            <template if:true={mentorData.error}>
+                <div class="error">
+                    <h3>⚠️ Error Loading Data</h3>
+                    <p>Please try refreshing the page.</p>
+                    <details>
+                        <summary>Technical Details</summary>
+                        <code>{mentorData.error.body.message}</code>
+                    </details>
+                </div>
+            </template>
+
+            <!-- Data Loaded Successfully -->
+            <template if:true={mentorData.data}>
+                <div class="stats-summary">
+                    <div class="stat-card">
+                        <span class="stat-number">{mentorData.data.length}</span>
+                        <span class="stat-label">Total Mentors</span>
+                    </div>
+                </div>
+
+                <div class="cards">
+                    <template for:each={mentorData.data} for:item="metric">
+                        <div key={metric.mentorId} class="card">
+                            <div class="card-header">
+                                <h3>Mentor ID: {metric.mentorId}</h3>
+                            </div>
+                            <div class="card-body">
+                                <div class="metric-row">
+                                    <span class="label">Average Rating:</span>
+                                    <span class="value">
+                                        <template if:true={metric.avgRating}>
+                                            {metric.avgRating}/5
+                                        </template>
+                                        <template if:false={metric.avgRating}>
+                                            No ratings yet
+                                        </template>
+                                    </span>
+                                </div>
+                                
+                                <div class="metric-row">
+                                    <span class="label">Sessions Taught:</span>
+                                    <span class="value">{metric.totalSessions}</span>
+                                </div>
+                                
+                                <div class="metric-row">
+                                    <span class="label">Performance Score:</span>
+                                    <span class="value highlight">{metric.performanceScore}%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </template>
+                </div>
+            </template>
+
+            <!-- No Data State -->
+            <template if:true={mentorData.data}>
+                <template if:false={mentorData.data.length}>
+                    <div class="no-data">
+                        <h3>📊 No Mentor Metrics Found</h3>
+                        <p>No mentor performance data is available yet.</p>
+                        <p>Mentor metrics will appear here once sessions are completed and rated.</p>
+                    </div>
+                </template>
+            </template>
+        </div>
+    </div>
+</template>

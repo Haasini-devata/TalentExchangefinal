@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Session_Date_Cannot_Be_in_the_Past</fullName>
+    <active>true</active>
+    <errorConditionFormula>DATEVALUE( Session_Date_Time__c )  &lt;  TODAY()</errorConditionFormula>
+    <errorDisplayField>Session_Date_Time__c</errorDisplayField>
+    <errorMessage>The session date cannot be in the past.</errorMessage>
+</ValidationRule>
